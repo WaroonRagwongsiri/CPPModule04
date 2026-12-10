@@ -25,12 +25,18 @@ int	main(void)
 	src->learnMateria(new Cure());
 
 	ICharacter*	me = new Character("me");
-	me->equip(src->createMateria("ice"));
-	me->equip(src->createMateria("cure"));
+	AMateria*	tmp;
+	tmp = src->createMateria("ice");
+	me->equip(tmp);
+	AMateria*	cure = src->createMateria("cure");
+	me->equip(cure);
 
 	ICharacter*	bob = new Character("bob");
 	me->use(0, *bob);
 	me->use(1, *bob);
+
+	me->unequip(1);
+	delete cure;
 
 	Character	a("a");
 	a.equip(new Ice());

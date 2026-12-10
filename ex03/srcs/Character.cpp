@@ -34,7 +34,6 @@ Character& Character::operator=(const Character& other)
 	if (this != &other)
 	{
 		clearInventory();
-		clearFloor();
 		name = other.name;
 		copyInventory(other);
 	}
@@ -44,7 +43,6 @@ Character& Character::operator=(const Character& other)
 Character::~Character()
 {
 	clearInventory();
-	clearFloor();
 }
 
 void Character::initializeInventory()
@@ -69,17 +67,6 @@ void Character::clearInventory()
 		delete inventory[i];
 		inventory[i] = NULL;
 		++i;
-	}
-}
-
-void Character::clearFloor()
-{
-	AMateria*	materia;
-
-	while (!floor.empty())
-	{
-		materia = static_cast<AMateria*>(floor.popFront());
-		delete materia;
 	}
 }
 
@@ -121,7 +108,6 @@ void Character::equip(AMateria* materia)
 	{
 		if (inventory[i] == NULL)
 		{
-			floor.remove(materia);
 			inventory[i] = materia;
 			return;
 		}
@@ -131,14 +117,8 @@ void Character::equip(AMateria* materia)
 
 void Character::unequip(int index)
 {
-	AMateria*	materia;
-
 	if (index < 0 || index >= 4)
 		return;
-	if (inventory[index] == NULL)
-		return;
-	materia = inventory[index];
-	floor.append(materia);
 	inventory[index] = NULL;
 }
 

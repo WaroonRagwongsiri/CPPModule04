@@ -14,7 +14,6 @@
 # define CHARACTER_HPP
 
 # include "ICharacter.hpp"
-# include "Linklist.hpp"
 
 # include <cstddef>
 # include <string>
@@ -26,12 +25,10 @@ class Character : public ICharacter
 private:
 	std::string	name;
 	AMateria*	inventory[4];
-	Linklist	floor;
 
 	void	initializeInventory();
 	void	clearInventory();
 	void	copyInventory(const Character& other);
-	void	clearFloor();
 
 public:
 	Character();
